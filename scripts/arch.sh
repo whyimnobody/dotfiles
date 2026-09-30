@@ -50,6 +50,7 @@ media=(
 	audacity
 	gimp
 	inkscape
+	libreoffice-fresh
 	vlc
 )
 
@@ -59,6 +60,7 @@ dev=(
 	ansible
 	asciinema
 	bat
+	bind
 	bottom
 	croc
 	ctop
@@ -163,29 +165,28 @@ fonts=(
 )
 
 system=(
+	bandwhich
 	bluez
 	bluez-utils
 	caddy
 	grim
-	hypridle
-	hyprlock
-	hyprpaper
 	hyprpicker
 	kanshi
 	liquidctl
+	nftables
 	openrgb
-	rofi-wayland
 	satty
 	slurp
+	snap-pac
+	snapper
+	sniffnet
 	tailscale
-	waybar
-	wf-recorder
 	wl-clipboard
 )
 
 system_aur=(
-	clipse
-	wlogout
+	caelestia-cli
+	caelestia-shell
 )
 
 packages=(
@@ -225,6 +226,12 @@ go install "${go[@]}"
 info "Configure Caddy"
 "$HOME/.dotfiles/scripts/caddy.sh"
 
+info "Install the nftables ruleset, leaving the service disabled"
+"$HOME/.dotfiles/scripts/nftables.sh"
+
+info "Configure Snapper"
+"$HOME/.dotfiles/scripts/snapper.sh"
+
 info "Configure the nice desktop package"
 "$HOME/.dotfiles/scripts/nice.sh"
 stow --dir="$HOME/.dotfiles" --target="$HOME" nice
@@ -241,6 +248,9 @@ sudo systemctl enable --now "${system_services[@]}"
 
 # Some housekeeping
 source "$HOME/.dotfiles/scripts/common.sh"
+
+info "Install Yazi plugins"
+ya pkg install
 
 # TODO: Sort out GPG on system
 # TODO: Figure out a Maccy like experience

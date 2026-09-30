@@ -11,7 +11,9 @@ export SSH_AUTH_SOCK="$HOME/.ssh/agent.sock"
 export ANSIBLE_CONFIG="$XDG_CONFIG_HOME/ansible/ansible.cfg"
 
 # DIRENV
-eval "$(direnv hook zsh)"
+if (( $+commands[direnv] )); then
+  eval "$(direnv hook zsh)"
+fi
 
 # ELIXIR
 export MIX_XDG=1 # https://hexdocs.pm/hex/Mix.Tasks.Hex.Config.html
@@ -21,7 +23,9 @@ export FLY_CONFIG_DIR="$XDG_CONFIG_HOME/fly"
 
 # FZF
 # [ -f ${XDG_CONFIG_HOME}/fzf/fzf.zsh ] && source ${XDG_CONFIG_HOME}/fzf/fzf.zsh
-source <(fzf --zsh)
+if (( $+commands[fzf] )); then
+  source <(fzf --zsh)
+fi
 
 # GOLANG
 export GOPATH="$HOME/dev/go"
@@ -34,7 +38,9 @@ case "$(uname -s)" in
   #   ;;
 esac
 export GOBIN="$GOPATH/bin"
-export PATH="$PATH:$(go env GOPATH)/bin"
+if (( $+commands[go] )); then
+  export PATH="$PATH:$(go env GOPATH)/bin"
+fi
 
 case "$(uname -s)" in
   Darwin)
@@ -51,7 +57,9 @@ export LG_CONFIG_FILE="$XDG_CONFIG_HOME/lazygit/config.yml,$XDG_CONFIG_HOME/lazy
 
 # LESS
 # Add syntax highlighting to less
-export LESSOPEN="| bat --paging=never --color=always %s"
+if (( $+commands[bat] )); then
+  export LESSOPEN="| bat --paging=never --color=always %s"
+fi
 
 # MAILPIT
 export MP_DATABASE="$XDG_STATE_HOME/mailpit/database.db"
@@ -82,7 +90,9 @@ fi
 
 # STARSHIP
 export STARSHIP_CONFIG="$XDG_CONFIG_HOME/starship/starship.toml"
-eval "$(starship init zsh)"
+if (( $+commands[starship] )); then
+  eval "$(starship init zsh)"
+fi
 
 # STOW
 export STOW_DIR="$HOME/.dotfiles"
@@ -118,4 +128,6 @@ compdef _tmux_attach_completion tmux
 
 
 # ZOXIDE
-eval "$(zoxide init zsh)"
+if (( $+commands[zoxide] )); then
+  eval "$(zoxide init zsh)"
+fi

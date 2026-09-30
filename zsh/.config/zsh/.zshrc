@@ -21,11 +21,25 @@ setopt always_to_end
 
 # Path Management
 # Add local/bin to PATH
-export PATH=/usr/local/bin:$PATH
-export PATH=/opt/homebrew/bin:$PATH
-export PATH=/opt/homebrew/sbin:$PATH
+export PATH="/usr/local/bin:$PATH"
+
+# Homebrew
+# Initialize the first installed Homebrew prefix before compinit so its
+# binaries, manpages, and zsh completions are available to the shell.
+for brew_bin in \
+  /home/linuxbrew/.linuxbrew/bin/brew \
+  /opt/homebrew/bin/brew \
+  /usr/local/bin/brew
+do
+  if [[ -x "$brew_bin" ]]; then
+    eval "$($brew_bin shellenv zsh)"
+    break
+  fi
+done
+unset brew_bin
+
 # Add XDG_BIN_HOME to PATH
-export PATH=$PATH:$XDG_BIN_HOME
+export PATH="$PATH:$XDG_BIN_HOME"
 
 # You may need to manually set your language environment
 export LANG=en_GB.UTF-8
@@ -70,8 +84,11 @@ source "${XDG_CONFIG_HOME}/zsh/vars/zstyle.zsh"
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 zstyle ':completion:*' menu no
-zstyle ':fzf-tab:complete:cd:*' fzf-preview 'lsd $realpath'
-zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'lsd $realpath'
+_ls_cmd=ls
+(( $+commands[lsd] )) && _ls_cmd=lsd
+zstyle ':fzf-tab:complete:cd:*' fzf-preview "$_ls_cmd \$realpath"
+zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview "$_ls_cmd \$realpath"
+unset _ls_cmd
 # https://unix.stackexchange.com/questions/97843/how-can-i-search-history-with-text-already-entered-at-the-prompt-in-zsh
 bindkey "^[[A" history-beginning-search-backward
 bindkey "^[[B" history-beginning-search-forward
