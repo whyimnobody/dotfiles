@@ -4,7 +4,7 @@ After=network.target
 
 [Service]
 StateDirectory=mailpit
-ExecStart=/usr/bin/mailpit --database %h/.local/state/mailpit/database.db --listen 127.0.0.1:8025 --smtp 127.0.0.1:1025
+ExecStart=/usr/bin/mailpit --database %h/.local/state/mailpit/database.db --max 0 --listen 127.0.0.1:8025 --smtp 127.0.0.1:1025
 Restart=on-failure
 RestartSec=10
 
