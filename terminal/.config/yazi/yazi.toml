@@ -28,11 +28,15 @@ prepend_preloaders = [
 ]
 
 [opener]
+mpv = [
+	{ run = "mpv --mute=yes --loop-file=inf --script=$HOME/.config/yazi/mpv-view.lua %s1", desc = "mpv", for = "linux", orphan = true },
+]
 imv = [
 	{ run = "imv-dir %s1", desc = "imv", for = "linux", orphan = true },
 ]
 
 [open]
 prepend_rules = [
-	{ mime = "image/*", use = [ "imv", "reveal" ] },
+	{ mime = "image/*", use = [ "mpv", "imv", "reveal" ] },
+	{ mime = "video/*", use = [ "mpv", "reveal" ] },
 ]

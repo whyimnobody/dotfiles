@@ -124,6 +124,10 @@ sites are not wiped.
   `i2c-dev`, `openrgb-dram.service`) is in the Arch/nice setup. Create
   `~/.config/OpenRGB/profiles/dram.json` after the first GUI run — see the
   [OpenRGB DRAM runbook](docs/openrgb-dram.md).
+- The rear optical output is the ALC4080 USB device, playback device 1.
+  PipeWire’s IEC958 sink would otherwise open the headphone jack. The
+  mapping and unmute live in `~/.asoundrc`, which is not stowed. See the
+  [ALC4080 optical runbook](docs/alc4080-optical.md).
 
 ### Idle lock
 
@@ -135,8 +139,8 @@ started.
 Policy (no suspend — SSH, Mosh, Mutagen, and the 1Password bridge must keep
 running while the machine is locked):
 
-- 15 minutes: Caelestia lockscreen (per-monitor wallpaper; Super+Alt+L to lock)
-- 30 minutes: monitors off (`dpms off`), restored with `dpms on`
+- 15 minutes: Caelestia lockscreen (per-monitor wallpaper; Super+Alt+L to lock). A playing media player holds this off; pausing starts the 15 minutes over.
+- 5 minutes after lock: monitors off. Playback does not delay that or turn the panels back on. Seat input does, and if the session stays locked the panels blank again after another 5 minutes.
 - never: `systemctl suspend`
 
 ## macOS post-install
@@ -196,12 +200,12 @@ manually; do not overwrite the active files blindly. The current machine's
 - [ ] Follow the [in-place root encryption runbook](docs/in-place-root-encryption.md).
 - [ ] Set up Restic for the off-machine copy. Snapper is the same-disk undo
       (`docs/snapper.md`). Rclone will provide the storage backend.
-- [ ] Enable `nftables.service` when the ruleset in `docs/nftables.md` should
+- [x] Enable `nftables.service` when the ruleset in `docs/nftables.md` should
       start filtering. `scripts/nftables.sh` installs the file and leaves the
       service off.
 - [ ] Sort out GPG on system
 - [x] Figure out a Maccy-like experience on Linux
-- [ ] Sort out Bluetooth devices (keyboard and mouse)
+- [x] Sort out Bluetooth devices (keyboard and mouse)
 - [ ] Create `~/.config/OpenRGB/profiles/dram.json` and confirm OpenRGB sees the
       Dominator DIMMs. Follow the [OpenRGB DRAM runbook](docs/openrgb-dram.md).
       Disable Aura and Kraken in OpenRGB so liquidctl keeps them.

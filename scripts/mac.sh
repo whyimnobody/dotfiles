@@ -39,15 +39,10 @@ casks_general=(
 	backblaze              # https://formulae.brew.sh/cask/backblaze
 	brave-browser          # https://formulae.brew.sh/cask/brave-browser
 	hammerspoon            # https://formulae.brew.sh/cask/hammerspoon
-	keka                   # https://formulae.brew.sh/cask/keka
-	librewolf              # https://formulae.brew.sh/cask/librewolf
 	maccy                  # https://formulae.brew.sh/cask/maccy
-	mullvad-browser        # https://formulae.brew.sh/cask/mullvad-browser
-	mullvad-vpn            # https://formulae.brew.sh/cask/mullvad-vpn
 	obsidian               # https://formulae.brew.sh/cask/obsidian
 	protonvpn              # https://formulae.brew.sh/cask/protonvpn
 	qbittorrent            # https://formulae.brew.sh/cask/qbittorrent
-	qlcolorcode            # https://formulae.brew.sh/cask/qlcolorcode # QuickLook "extras"
 	raycast                # https://formulae.brew.sh/cask/raycast
 	rectangle              # https://formulae.brew.sh/cask/rectangle
 	signal                 # https://formulae.brew.sh/cask/signal
@@ -56,7 +51,8 @@ casks_general=(
 	swiftbar               # https://formulae.brew.sh/cask/swiftbar
 	yubico-yubikey-manager # https://formulae.brew.sh/cask/yubico-yubikey-manager#default
 	zen-browser            # https://formulae.brew.sh/cask/zen-browser
-	zoom                   # https://formulae.brew.sh/cask/zoom
+	# Tapped
+	xykong/tap/flux-markdown
 )
 
 brew_dev=(
@@ -205,6 +201,9 @@ casks=(
 )
 # gophers=()
 # crates=()
+#
+# Brew trust taps
+brew trust --cask xykong/tap/flux-markdown
 
 # Install packages
 info "Let's get to the hard stuff"
