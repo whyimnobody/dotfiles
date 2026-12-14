@@ -104,3 +104,4 @@ source "$XDG_CONFIG_HOME/zsh/scripts/applications.zsh"
 source "$XDG_CONFIG_HOME/zsh/scripts/functions.zsh"
 source "$XDG_CONFIG_HOME/zsh/scripts/aliases.zsh"
 source "$XDG_CONFIG_HOME/zsh/scripts/hooks.zsh"
+

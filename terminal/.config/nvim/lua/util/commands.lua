@@ -19,16 +19,21 @@ end, {
   complete = function()
     return {
       "django",
+      "elixir",
       "fastapi",
       "go",
       "javascript",
       "jest",
       "laravel",
+      "phoenix",
       "pytest",
       "react",
       "typescript",
       "vitest",
       "vue",
+      "zig",
+      "zigfile",
+      "zigtest",
     }
   end,
 })
@@ -48,4 +53,3 @@ vim.api.nvim_create_user_command("EnableNvimWatcher", function()
   require("util.functions").setup_watcher()
   vim.notify("✓ .nvim config auto-watcher enabled", vim.log.levels.INFO)
 end, {})
-

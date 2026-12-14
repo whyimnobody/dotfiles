@@ -5,3 +5,18 @@ require("video-preview"):setup({
 	out_w = 1920,
 	out_h = 1440,
 })
+
+-- Right-click context menu (yazi-ssh)
+-- https://github.com/afromero/yazi-ssh
+local original_entity_click = Entity.click
+function Entity:click(event, up)
+	if up or event.is_middle then
+		return
+	end
+	ya.emit("reveal", { self._file.url })
+	if event.is_right then
+		ya.emit("plugin", { "yazi-ssh" })
+	else
+		original_entity_click(self, event, up)
+	end
+end

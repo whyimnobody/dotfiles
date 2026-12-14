@@ -12,7 +12,7 @@ fi
 
 # Keep machine-local `caddy-add-site` blocks (between # >>> devports / # <<<
 # devports). The repo Caddyfile owns syncthing.localhost, syncthing.asura,
-# email.test, and jupyter.test; skip any local block whose hostname is already
+# email.test, jupyter.test, and jupyter.asura; skip any local block whose hostname is already
 # in the repo file.
 managed_caddy_hosts() {
 	awk '

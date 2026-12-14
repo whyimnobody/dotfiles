@@ -29,3 +29,17 @@ http://jupyter.test {
 	bind 127.0.0.1 [::1]
 	reverse_proxy 127.0.0.1:8888
 }
+
+# Alternate tailnet name for the same JupyterLab service.
+http://jupyter.asura {
+	bind 127.0.0.1 [::1]
+	reverse_proxy 127.0.0.1:8888
+}
+
+# Quartz static study site. Tailscale Serve forwards to this loopback listener.
+http://study.test {
+	bind 127.0.0.1 [::1]
+	root * /var/lib/caddy/study
+	try_files {path} {path}.html {path}/index.html
+	file_server
+}

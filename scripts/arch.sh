@@ -41,7 +41,6 @@ general_aur=(
 	librewolf-bin
 	mullvad-vpn
 	signal-desktop
-	wireguard-tools
 	yt-dlp-git
 	zen-browser-bin
 )
@@ -169,8 +168,10 @@ system=(
 	bluez
 	bluez-utils
 	caddy
+	curl
 	grim
 	hyprpicker
+	iproute2
 	kanshi
 	liquidctl
 	nftables
@@ -181,6 +182,7 @@ system=(
 	snapper
 	sniffnet
 	tailscale
+	wireguard-tools
 	wl-clipboard
 )
 

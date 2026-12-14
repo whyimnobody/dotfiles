@@ -77,6 +77,13 @@ case "$(uname -s)" in
 esac
 export PGRX_HOME="$XDG_DATA_HOME/pgrx"
 
+# PNPM
+export PNPM_HOME='/home/seven/.local/share/pnpm'
+case ":$PATH:" in
+  ":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+
 # # RESTERM
 # export RESTERM_CONFIG_DIR="$XDG_CONFIG_HOME/resterm"
 

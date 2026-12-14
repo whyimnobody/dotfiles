@@ -4,8 +4,10 @@
 
 vim.opt.colorcolumn = "80,88,120"
 
--- Re-apply after LazyVim options; clipboard.lua already ran from init.lua.
-require("config.clipboard")
+-- LazyVim's options run first and clear 'clipboard' when SSH_CONNECTION is
+-- set (Mosh sets it). require() would return the cached module and leave
+-- yy local, so call the applicator again.
+require("config.clipboard")()
 
 -- Set the fold method to indentation instead of expr
 -- https://vimhelp.org/fold.txt.html#fold-methods

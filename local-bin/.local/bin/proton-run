@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+if (($# == 0)); then
+	printf 'usage: proton-run <command> [argument ...]\n' >&2
+	exit 2
+fi
+
+user="${SUDO_USER:-${USER:-}}"
+if [[ -z "$user" ]] || ! user_uid="$(id -u -- "$user" 2>/dev/null)" || [[ "$user_uid" == 0 ]]; then
+	printf 'proton-run: refusing to launch as root; run it from your user session\n' >&2
+	exit 1
+fi
+
+exec sudo ip netns exec proton \
+	runuser -u "$user" -- \
+	env \
+		XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-}" \
+		WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-}" \
+		DISPLAY="${DISPLAY:-}" \
+		XAUTHORITY="${XAUTHORITY:-}" \
+		DBUS_SESSION_BUS_ADDRESS="${DBUS_SESSION_BUS_ADDRESS:-}" \
+		"$@"

@@ -54,6 +54,22 @@ function format.json {
   pbpaste >"${1:-/tmp/some.json}" && jq . "${1:-/tmp/some.json}"
 }
 
+## @description: Serves the current directory over the tailnet on port 8765.
+function serve.tailnet {
+  local tailscale_ip
+
+  if ! tailscale_ip="$(tailscale ip -4)"; then
+    error "Could not get the Tailscale IPv4 address. Is Tailscale running?"
+    return 1
+  fi
+  if [[ -z "$tailscale_ip" ]]; then
+    error "Tailscale did not return an IPv4 address."
+    return 1
+  fi
+
+  python3 -m http.server 8765 --bind "$tailscale_ip"
+}
+
 function upgrade {
   case "$(uname -s)" in
     Darwin)

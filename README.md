@@ -38,6 +38,10 @@ sites are not wiped.
   existing `test` split. Do not put `*.asura` on LAN Blocky: it dies off-home.
 - Tailscale: `systemctl status tailscaled.service`; authenticate with
   `sudo tailscale up`.
+- ProtonVPN is an optional WireGuard namespace, separate from host traffic
+  and Tailscale. Install a private config at `/etc/wireguard/proton.conf`,
+  then run `./scripts/proton-vpn.sh install`; launch selected commands with
+  `proton-run`. See the [ProtonVPN namespace runbook](docs/proton-vpn.md).
 - Snapper: `scripts/snapper.sh` snapshots `@` and `@home`. Pacman snapshots
   the root subvolume only. See the [Snapper runbook](docs/snapper.md).
   `snapper rollback` does not change the next boot.

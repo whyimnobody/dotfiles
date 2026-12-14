@@ -33,26 +33,37 @@ current_target() {
 	fi
 }
 
-# ssh-add exits 0 when the agent has keys and 1 when it answers with none.
-# A hang or a refused connection is a dead peer, which is what a sleeping Mac
-# leaves behind: the socket inode stays, and clients block on it.
-agent_answers() {
-	local status
+# OpenSSH exits 0 when the agent has keys. It exits 1 both for an empty agent
+# ("The agent has no identities.") and for a socket that accepts the connection
+# and then fails the request ("communication with agent failed"). Only the
+# empty-agent message is a live peer. A missing socket exits 2. A hang is a
+# dead peer: the socket inode stays after the Mac sleeps, and clients block.
+agent_probe() {
+	local socket="$1"
+	local status output
 
-	SSH_AUTH_SOCK="$forwarded_socket" timeout "$probe_seconds" ssh-add -l >/dev/null 2>&1
-	status=$?
-	[[ "$status" -eq 0 || "$status" -eq 1 ]]
+	output="$(SSH_AUTH_SOCK="$socket" timeout --kill-after=1s "$probe_seconds" ssh-add -l 2>&1)" && status=0 || status=$?
+	[[ "$status" -eq 0 ]] && return 0
+	[[ "$status" -eq 1 && "$output" == *"The agent has no identities."* ]]
 }
 
-# Take the stable path only from the local agent or from a socket this bridge
-# already owns. A newer bridge's target is left alone.
+agent_answers() {
+	agent_probe "$forwarded_socket"
+}
+
+# Prefer this bridge's forward when it answers. Release the stable path while
+# it does not. A quiet foreign socket is replaced too; a second live forward
+# is left alone so two bridges do not fight over the path.
 follow_agent() {
 	local current
 
 	current="$(current_target || true)"
 	if agent_answers; then
-		if [[ "$current" == "$local_socket" || "$current" == "$forwarded_socket" ]]; then
-			[[ "$current" == "$forwarded_socket" ]] || switch_socket "$forwarded_socket"
+		if [[ "$current" == "$forwarded_socket" ]]; then
+			return 0
+		fi
+		if [[ "$current" == "$local_socket" || -z "$current" ]] || ! agent_probe "$current"; then
+			switch_socket "$forwarded_socket"
 		fi
 	elif [[ "$current" == "$forwarded_socket" ]]; then
 		switch_socket "$local_socket"

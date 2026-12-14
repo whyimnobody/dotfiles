@@ -1,14 +1,14 @@
 # JupyterLab on Asura
 
 JupyterLab runs as a user service, bound to `127.0.0.1:8888`. Caddy serves it
-on the tailnet as `http://jupyter.test` (same pattern as `email.test`). It is
-not a public site.
+on the tailnet as `http://jupyter.test` and `http://jupyter.asura` (same pattern
+as `email.test`). Both names reach the same service. It is not a public site.
 
 The notebook root is `~/study` (override with `JUPYTER_LAB_ROOT`).
 
 ## Token (before starting the service)
 
-Jupyter’s own login. Anyone who can open `http://jupyter.test` can run code as
+Jupyter’s own login. Anyone who can open either Jupyter URL can run code as
 this user, so the token is not optional in this setup.
 
 1. Generate a long random password in 1Password.
@@ -32,10 +32,10 @@ systemctl --user enable --now jupyter-lab.service
 
 Without that file the unit will not start (`ConditionPathExists`).
 
-Open `http://jupyter.test` on Marceline (or `http://127.0.0.1:8888` on Asura)
+Open `http://jupyter.test` or `http://jupyter.asura` on Marceline (or `http://127.0.0.1:8888` on Asura)
 and paste the same token when Jupyter asks.
 
-`allow_remote_access` is on so Jupyter accepts `Host: jupyter.test` from Caddy.
+`allow_remote_access` is on so Jupyter accepts either hostname from Caddy.
 The process still listens only on loopback.
 
 To rotate: overwrite the file, then `systemctl --user restart jupyter-lab.service`.
