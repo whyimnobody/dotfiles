@@ -1,3 +1,9 @@
+gui:
+  separateStagedAndUnstagedFiles: false
+  branchLogs:
+    - customLogCommand: git log --graph --color=always --decorate --date=relative --pretty=medium {{branchName}} --
+      wrapLines: false
+
 customCommands:
   - key: "C"
     command: "git cz c"
