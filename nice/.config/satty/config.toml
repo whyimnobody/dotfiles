@@ -3,7 +3,6 @@ fullscreen = false
 resize = { mode = "smart" }
 floating-hack = true
 early-exit = ["all"]
-corner-roundness = 12
 initial-tool = "arrow"
 copy-command = "wl-copy"
 annotation-size-factor = 1.5
@@ -15,6 +14,9 @@ title = "Satty"
 app-id = "org.satty.satty"
 actions-on-enter = ["save-to-clipboard", "save-to-file", "exit"]
 actions-on-escape = ["exit"]
+
+[style]
+corner-radius = 12
 
 [font]
 family = "Commit Mono"
