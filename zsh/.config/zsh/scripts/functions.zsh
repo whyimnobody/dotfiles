@@ -28,6 +28,127 @@ function warning {
 function error {
   printf "%b\n" "${LIGHT_RED}${1}${RESET_COLOR}"
 }
+
+## @description: Copies standard input to the active system clipboard.
+function clipboard.copy {
+  if (( $+commands[pbcopy] )); then
+    command pbcopy
+  elif (( $+commands[wl-copy] )); then
+    command wl-copy
+  elif (( $+commands[xclip] )); then
+    command xclip -selection clipboard
+  elif (( $+commands[xsel] )); then
+    command xsel --clipboard --input
+  else
+    error "No supported clipboard command found (pbcopy, wl-copy, xclip, or xsel)."
+    return 127
+  fi
+}
+
+## @description: Writes the active system clipboard to standard output.
+function clipboard.paste {
+  if (( $+commands[pbpaste] )); then
+    command pbpaste
+  elif (( $+commands[wl-paste] )); then
+    command wl-paste --no-newline
+  elif (( $+commands[xclip] )); then
+    command xclip -selection clipboard -o
+  elif (( $+commands[xsel] )); then
+    command xsel --clipboard --output
+  else
+    error "No supported clipboard command found (pbpaste, wl-paste, xclip, or xsel)."
+    return 127
+  fi
+}
+
+## @description: Copies the current working directory to the clipboard.
+function pwdc {
+  pwd | clipboard.copy
+}
+
+## @description: Generates a four-word phrase and copies it to the clipboard.
+function random.phrase {
+  local word_list="${RANDOM_WORDS_FILE:-}"
+  local candidate
+  local random_seed=$(( RANDOM * 32768 + RANDOM ))
+
+  if [[ -z "$word_list" ]]; then
+    for candidate in \
+      /usr/share/dict/words \
+      /usr/share/dict/american-english \
+      /opt/homebrew/share/dict/words \
+      /usr/local/share/dict/words
+    do
+      if [[ -r "$candidate" ]]; then
+		word_list="$candidate"
+		break
+      fi
+    done
+  fi
+
+  if [[ -z "$word_list" || ! -r "$word_list" ]]; then
+    error "No readable word list found. Set RANDOM_WORDS_FILE to a word-list path."
+    return 1
+  fi
+
+  awk -v seed="$random_seed" '
+    { for (i = 1; i <= NF; i++) words[++count] = $i }
+    END {
+      if (count < 4) exit 1
+      srand(seed)
+      phrase = words[int(rand() * count) + 1]
+      for (i = 2; i <= 4; i++) phrase = phrase "_" words[int(rand() * count) + 1]
+      printf "%s", phrase
+    }
+  ' "$word_list" | clipboard.copy
+}
+
+## @description: Generates a random password and copies it to the clipboard.
+function random.pwd {
+  if (( ! $+commands[openssl] )); then
+    error "openssl is required to generate a random password."
+    return 127
+  fi
+
+  command openssl rand -hex 64 | clipboard.copy
+}
+
+## @description: Opens the configured notes directory in Neovim.
+## Set NOTES_DIR to use a different directory on either platform.
+function notes {
+  local notes_dir="${NOTES_DIR:-}"
+
+  if [[ -z "$notes_dir" ]]; then
+    case "$(uname -s)" in
+      Darwin)
+		notes_dir="$HOME/Library/Mobile Documents/iCloud~md~obsidian/Documents/whyimnobody"
+		;;
+      Linux)
+		notes_dir="${XDG_DOCUMENTS_DIR:-$HOME/Documents}/whyimnobody"
+		;;
+      *)
+		notes_dir="$HOME/Documents/whyimnobody"
+		;;
+    esac
+  fi
+
+  if [[ ! -d "$notes_dir" ]]; then
+    error "Notes directory does not exist: $notes_dir (set NOTES_DIR to override it)."
+    return 1
+  fi
+
+  nvim "$notes_dir" "$@"
+}
+
+## @description: Launches the user-local Caelestia shell when available.
+function shell {
+  if (( ! $+commands[caelestia-local] )); then
+    error "caelestia-local is not installed or is not on PATH."
+    return 127
+  fi
+
+  command caelestia-local shell "$@"
+}
 ## @description: Refreshes the current Zsh session.
 ## If background jobs are running, it prints an error message.
 ## Otherwise, it executes a new Zsh shell.
@@ -49,9 +170,9 @@ function decode.jwt {
 
 ## @description: Formats JSON data.
 ## @param {string} [filename=/tmp/some.json]: The filename to save the JSON data to. Defaults to /tmp/some.json.
-## Reads JSON data from the clipboard using `pbpaste`, formats it using `jq`, and saves it to the specified file.
+## Reads JSON data from the clipboard, formats it using `jq`, and saves it to the specified file.
 function format.json {
-  pbpaste >"${1:-/tmp/some.json}" && jq . "${1:-/tmp/some.json}"
+  clipboard.paste >"${1:-/tmp/some.json}" && jq . "${1:-/tmp/some.json}"
 }
 
 ## @description: Serves the current directory over the tailnet on port 8765.
